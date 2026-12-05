@@ -1,0 +1,76 @@
+* {
+    font-family: Helvetica, sans-serif;
+    font-size: large;
+}
+
+body {
+    text-align: center;
+    padding-top: 30px;
+    width: 80vw;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 50px;
+}
+
+textarea, input, select, .list {
+    margin-bottom: 50px;
+}
+
+textarea {
+    height: 100px;
+}
+
+input, textarea, p, select, option, .list, .list-item {
+    width: 100%;
+}
+
+img {
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+.list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 50px;
+}
+
+.list-item {
+    background: #ffffff;
+    border: 1px solid black;
+    /* border-radius: 6px; */
+    padding: 12px 16px;
+    /* margin-bottom: 8px; */
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    /* -webkit-user-drag: none; */
+    text-align: left;
+}
+
+#images-list > .list-item {
+    width: 30%;
+    padding: 0px;
+    border: none;
+}
+
+.list-item:active {
+    cursor: grabbing;
+}
+
+/* Styling applied by SortableJS to the drop placeholder */
+.sortable-ghost {
+    opacity: 0;
+    background-color: #dbeafe;
+    border: 1px dashed #3b82f6;
+}

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>are you eanne?</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body>
+    <form action="{% url 'detail' %}" method="post">
+        {% csrf_token %}
+        <p>enter passkey</p>
+        <input type="password" name="passkey">
+        <input type="submit" value="view">
+    </form>
+</body>
+</html>

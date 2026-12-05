@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view response</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body>
+    <h1>hello unc</h1>
+    
+    {% if viewable is False %}
+        <p>You can view the next one after {{ viewable_time }}</p>
+    {% elif responses_remain is False %}
+        <p>There are no more responses</p>
+    {% else %}
+        <a href="{% url 'renew' %}">Get new response!</a><br><br>
+    {% endif %}
+    <a href="{% url 'auth' %}">Refresh login</a>
+    
+    <p>{{ viewed_responses }}/{{ total_responses }} viewed</p>
+    <hr><br>
+    
+    <h2>scales</h2>
+    <div id="scales"></div>
+    <br>
+    <h2>quote rankings</h2>
+    <ul id="quotes-list" class="list"></ul>
+    
+    <h2>picture rankings</h2>
+    <ul id="images-list" class="list"></ul>
+
+    <br><hr><br>
+
+    <details>
+        <summary>Reveal sender</summary>
+        <p>{{ sender_name }}</p>
+        <h2>appendix</h2>
+        <div style="text-align: left" id="appendix"></div>
+    </details>
+    <textarea id="response_data" style="display: none;" disabled>{{ response_data }}</textarea>
+    <br><br><br>
+
+    <script>
+        let response_data = JSON.parse(document.querySelector("#response_data").value); 
+
+        for (const prompt of response_data.scales) {
+            document.querySelector("#scales").innerHTML += `
+            <p>${prompt[0]}</p>
+            <div style="display: flex;">
+                <span style="flex: 1;">${prompt[1]}</span>
+                <input style="flex: 3;" type="range" value=${prompt[4]} min="0" max="${prompt[3]}" name="hi" disabled/> 
+                <span style="flex: 1;">${prompt[2]}</span>
+            </div>
+            `
+        }
+
+        for (const quote of response_data.quotes) {
+            document.querySelector("#quotes-list").innerHTML += `
+            <li class="list-item">"${quote}"</li>
+            `
+        }
+
+        for (const image of response_data.pics) {
+            document.querySelector("#images-list").innerHTML += `
+            <li class="list-item">${image}</li>
+            `
+        }
+
+        document.querySelector("#appendix").innerHTML += response_data.appendix
+    </script>
+</body>
+</html>
